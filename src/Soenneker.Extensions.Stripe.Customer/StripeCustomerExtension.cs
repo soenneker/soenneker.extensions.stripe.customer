@@ -18,10 +18,10 @@ public static class StripeCustomerExtension
     [Pure, MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static string? GetUserId(this global::Soenneker.Stripe.OpenApiClient.Models.Customer? value)
     {
-        if (value?.Metadata is null)
+        if (value?.Metadata is not { } metadata)
             return null;
 
-        return value.Metadata.AdditionalData.TryGetValue(_userIdKey, out object? userId)
+        return metadata.AdditionalData.TryGetValue(_userIdKey, out object? userId)
             ? userId?.ToString()
             : null;
     }
